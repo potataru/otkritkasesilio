@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buon Compleanno, Mio Capo! ❤️🍷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400;1,600&display=swap');
+
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f5e6d3;
+    --gold-dark: #a38012;
+    --bg-dark: #080707;
+    --card-bg: #141010;
+    --ruby-red: #6b0f1a;
+    --ruby-bright: #b31227;
+    --text-cream: #f2eae1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at center, #21080c 0%, #050404 100%);
+    color: var(--text-cream);
+    font-family: 'Cormorant Garamond', serif;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .mafia-card {
+    max-width: 850px;
+    width: 100%;
+    background-color: var(--card-bg);
+    border: 3px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 0 50px rgba(107, 15, 26, 0.4), inset 0 0 90px rgba(0, 0, 0, 0.9);
+    position: relative;
+    padding: 40px 25px;
+  }
+
+  .mafia-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    pointer-events: none;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--ruby-red);
+    padding-bottom: 20px;
+  }
+
+  .header .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(179, 18, 39, 0.6);
+  }
+
+  .header h1 span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-top: 6px;
+  }
+
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 35px;
+  }
+
+  .portrait-frame {
+    position: relative;
+    width: 280px;
+    height: 350px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.9);
+    background: #000;
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(105%) brightness(95%);
+  }
+
+  .love-stamp {
+    position: absolute;
+    bottom: -15px;
+    right: -25px;
+    background: var(--ruby-red);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 16px;
+    letter-spacing: 2px;
+    transform: rotate(-6deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+  }
+
+  .hero-title {
+    margin-top: 25px;
+    text-align: center;
+  }
+
+  .hero-title h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    color: var(--gold);
+  }
+
+  .hero-title p {
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+
+  .love-letter {
+    background: linear-gradient(135deg, #1c0e10 0%, #12090a 100%);
+    border-left: 4px solid var(--ruby-bright);
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    border-radius: 4px;
+  }
+
+  .letter-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--ruby-bright);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+    font-weight: bold;
+  }
+
+  .love-letter h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .love-letter p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-cream);
+    margin-bottom: 15px;
+  }
+
+  .love-letter p:last-child {
+    margin-bottom: 0;
+  }
+
+  .signature {
+    text-align: right;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+  }
+
+  .memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .memory-card {
+    background: #090808;
+    border: 1px solid #2e2622;
+    padding: 9px;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+
+  .memory-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--gold);
+    box-shadow: 0 10px 20px rgba(179, 18, 39, 0.3);
+    z-index: 2;
+  }
+
+  .memory-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    filter: sepia(15%) contrast(105%);
+    transition: filter 0.3s ease;
+  }
+
+  .memory-card:hover img {
+    filter: sepia(0%) contrast(100%);
+  }
+
+  .memory-caption {
+    font-size: 13px;
+    color: var(--gold-light);
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .gift-container {
+    background: rgba(107, 15, 26, 0.15);
+    border: 1px dashed var(--gold);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 6px;
+    margin-bottom: 35px;
+  }
+
+  .gift-box-btn {
+    font-size: 65px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    user-select: none;
+    margin-top: 10px;
+  }
+
+  .gift-box-btn:hover {
+    transform: scale(1.15) rotate(5deg);
+  }
+
+  .gift-reveal {
+    display: none;
+    animation: revealAnim 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    margin-top: 20px;
+  }
+
+  @keyframes revealAnim {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .gift-image {
+    max-width: 240px;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--gold);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+    margin-bottom: 12px;
+    border-radius: 4px;
+  }
+
+  .gift-title {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    color: var(--gold);
+  }
+
+  .pact-box {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: #0a0808;
+    margin-bottom: 30px;
+    border-radius: 4px;
+  }
+
+  .pact-quote {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 5px;
+  }
+
+  .footer {
+    text-align: center;
+    border-top: 1px solid #2e2622;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+
+<div class="mafia-card">
+  <header class="header">
+    <div class="tag">Confidenziale • Solo per Te</div>
+    <h1>Buon Compleanno, <span>tesoro mio!</span></h1>
+    <div class="subtitle">«За каждым великим Доном стоит женщина, которая его любит»</div>
+  </header>
+
+  <section class="hero-section">
+    <div class="portrait-frame">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/691061.jpg" alt="Mio Don Cecilio" class="portrait-img">
+      <div class="love-stamp">alla follia ❤️</div>
+    </div>
+    <div class="hero-title">
+      <h2>Сесилио</h2>
+      <p> Главный Босс • Мое Сердце • Моя Опора</p>
+    </div>
+  </section>
+
+  <section class="love-letter">
+    <span class="letter-tag">🔒 Личный архив</span>
+    <h3>Сеси! Сесилио! Мой любимый и родной итальянец!</h3>
+    <p>
+      Сегодня я смотрела на тебя и думала о том, какой огромный путь мы прошли. Помнишь, как всё начиналось? Мы были просто знакомыми, осторожно присматривались друг к другу, прощупывали почву. Потом — дружба: бесконечный смех, наше общее ребячество, поддержка в трудные минуты. Я помню тот момент, когда в груди что-то ёкнуло — та самая первая симпатия, когда всё было так хрупко и ново.
+    </p>
+    <p>
+      В те моменты, когда я опускала руки, сомневалась или закрывалась, ты делал почти невозможное — доказывал, что всё стоит того. И сегодня я уверена в тебе так, как ни в ком другом. Спасибо тебе за твой потрясающий юмор, который спасает в любой ситуации. За твои теплые улыбки, от которых становится спокойно на душе. За то, что ты стоишь рядом, крепко держишь за руку и внушаешь мне веру в завтрашний день. В тебе столько жизни, столько азарта и того самого блеска в глазах, который заставляет двигаться вперед.
+    </p>
+    <p>
+      Знаешь, в этом мире очень мало тех, с кем можно быть собой, не подбирая слов и не надевая масок. И для меня такой человек — ты. Я желаю тебе внутренней свободы — быть тем, кем ты хочешь, идти туда, куда зовет мечта, и любить так сильно, как только возможно. А ещё, конечно же, желаю покорения любых вершин, верных людей рядом и грандиозных побед. А я обещаю всегда быть твоим самым верным союзником, твоим вдохновением и твоим домом, куда хочется возвращаться. Но самое важное — среди всех достижений и побед никогда не теряй себя. Оставайся таким же настоящим, сильным и глубоким. Пусть в твоей душе всегда остается место для веры в чудо и для того внутреннего света, который притягивает к тебе людей.
+    </p>
+    <div class="signature">
+      С любовью, твоя Эличка 🌹🍷
+    </div>
+  </section>
+
+  <div class="section-title">📸 Архив нашей историй</div>
+
+  <div class="memories-grid">
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/994454.jpg" alt="Воспоминание 1">
+      <div class="memory-caption">С чего всё началось =)</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/739265.jpg" alt="Воспоминание 2">
+      <div class="memory-caption">Дуэт на Хэллоуин!</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/304059.jpg" alt="Воспоминание 3">
+      <div class="memory-caption">Чудесный бал и теплые воспоминания</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/825830.jpg" alt="Воспоминание 4">
+      <div class="memory-caption">Твои ссадины и душевные разговоры</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/818409.jpg" alt="Воспоминание 5">
+      <div class="memory-caption">Первые мурашки и волнение</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/938581.jpg" alt="Воспоминание 6">
+      <div class="memory-caption">Спасибо за то тепло, что ты даришь ♥</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/24545.jpg" alt="Воспоминание 7">
+      <div class="memory-caption">Не отпускай мою руку</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/219665.jpg" alt="Воспоминание 8">
+      <div class="memory-caption">«Не дергайся, иначе придется заново делать» и твое хитрое лицо</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/219314.jpg" alt="Воспоминание 9">
+      <div class="memory-caption">«Вы такие сладкие, аж бесите»</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/633005.jpg" alt="Воспоминание 10">
+      <div class="memory-caption">Концерт был запоминающимся!</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/721876.jpg" alt="Воспоминание 11">
+      <div class="memory-caption">Тот момент, когда я решилась. Спасибо тебе ❤️</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/811031.jpg" alt="Воспоминание 12">
+      <div class="memory-caption">Общий вайб</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/959582.jpg" alt="Воспоминание 13">
+      <div class="memory-caption">Я только с тобой такая миленькая =))</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/289513.jpg" alt="Воспоминание 14">
+      <div class="memory-caption">Теперь мы украли тележку. У нас больше общего.</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/154743.jpg" alt="Воспоминание 15">
+      <div class="memory-caption">Какой это кадр? Тысячный? Радуешься, что наконец-то мне понравилась фотка</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/378548.jpg" alt="Воспоминание 16">
+      <div class="memory-caption">Забота и ворчание!</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/349815.jpg" alt="Воспоминание 17">
+      <div class="memory-caption">Без мучения нет учения =))</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/165809.jpg" alt="Воспоминание 18">
+      <div class="memory-caption">Я не люблю космос и звезды, но с тобой готова смотреть на них</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/897234.jpg" alt="Воспоминание 19">
+      <div class="memory-caption">Ты и Я. Навсегда?</div>
+    </div>
+  </div>
+
+  <div class="pact-box">
+    <div class="pact-quote">«Non vogliamo vivere in eterno, bensì vivere intensamente»</div>
+    <div style="font-size: 13px; color: #888;">(Мы не сможем жить бесконечно, но сделаем это ярко)</div>
+  </div>
+
+  <section class="gift-container">
+    <div class="section-title" style="margin-bottom: 5px;">🗝️ Личный подарок</div>
+    <p style="font-size: 14px; color: var(--gold-light);" id="giftHint">Открой бархатный футляр...</p>
+
+    <div class="gift-box-btn" id="giftBtn" onclick="openGift()">🎁</div>
+
+    <div class="gift-reveal" id="giftReveal">
+      <img src="https://upforme.ru/uploads/001b/b8/74/405/706461.png" alt="Подарок" class="gift-image">
+      <div class="gift-title">Твой Особенный Подарок</div>
+      <p style="font-size: 15px; color: var(--text-cream); margin-top: 6px;">
+        «Riposare, ridere, amare… il segreto per godere della vita!»
+      </p>
+      <p style="font-size: 11px; color: var(--text-cream); margin-top: 6px;">
+        он уже у тебя в трофейной! 🖤
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Для самого лучшего на свете 🥂✨
+  </footer>
+</div>
+
+<script>
+  function openGift() {
+    document.getElementById('giftBtn').style.display = 'none';
+    document.getElementById('giftHint').style.display = 'none';
+    document.getElementById('giftReveal').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
